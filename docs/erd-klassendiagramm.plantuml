@@ -1,0 +1,10 @@
+@startuml erd-klassendiagramm
+
+entity entry {
+  * id : BIGINT <<PK>>
+  --
+  checkIn: TIMESTAMP
+  checkOut : TIMESTAMP
+}
+
+@enduml

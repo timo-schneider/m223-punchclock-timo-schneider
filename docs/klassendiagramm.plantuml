@@ -1,0 +1,32 @@
+@startuml klassendiagramm
+
+class EntryController {
+  + index()
+  + create()
+}
+
+class Entry {
+  - id: Long
+  - checkIn: LocalDateTime
+  - checkOut: LocalDateTime
+  + getId()
+  + setId()
+  + getCheckIn()
+  + setCheckIn()
+  + getCheckOut()
+  + setCheckOut()
+}
+
+class EntryRepository {
+}
+
+class EntryService {
+  + createEntry()
+  + findAll()
+}
+
+EntryController --> EntryService : uses
+EntryService --> EntryRepository : uses
+EntryRepository ..> Entry : manages
+
+@enduml

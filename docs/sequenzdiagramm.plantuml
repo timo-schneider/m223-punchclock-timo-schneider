@@ -1,0 +1,21 @@
+@startuml sequenzdiagramm
+
+actor Employee
+
+participant Frontend
+participant Backend
+database Database
+
+Employee -> Frontend: Input Checkin/Checkout time & Save
+
+Frontend -> Backend: Send POST request
+
+Backend -> Database: INSERT DB Entry
+
+
+Database --> Backend: saved Entry
+
+Backend --> Frontend: success (204)
+
+
+@enduml

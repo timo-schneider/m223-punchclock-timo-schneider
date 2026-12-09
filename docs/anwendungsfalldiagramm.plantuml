@@ -1,0 +1,14 @@
+@startuml Anwendungsfalldiagramm
+left to right direction
+
+actor Employee
+
+rectangle "Punch Clock" {
+  usecase "Register Worktime" as UC1
+  usecase "View Worktimes" as UC2
+}
+
+Employee--> UC1
+Employee--> UC2
+
+@enduml
