@@ -3,6 +3,7 @@ package ch.zli.m223.controller;
 import java.util.List;
 
 import jakarta.inject.Inject;
+import jakarta.validation.Valid;
 import jakarta.ws.rs.BadRequestException;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.DELETE;
@@ -18,6 +19,7 @@ import org.eclipse.microprofile.openapi.annotations.Operation;
 import org.eclipse.microprofile.openapi.annotations.tags.Tag;
 
 import ch.zli.m223.model.Entry;
+import ch.zli.m223.dto.EntryDto;
 import ch.zli.m223.service.EntryService;
 
 @Path("/entries")
@@ -30,16 +32,18 @@ public class EntryController {
     @GET
     @Produces(MediaType.APPLICATION_JSON)
     @Operation(summary = "Index all Entries.", description = "Returns a list of all entries.")
-    public List<Entry> index() {
-        return entryService.findAll();
+    public List<EntryDto> index() {
+        return entryService.findAll().stream()
+                .map(this::toDto)
+                .toList();
     }
 
     @POST
     @Produces(MediaType.APPLICATION_JSON)
     @Consumes(MediaType.APPLICATION_JSON)
     @Operation(summary = "Creates a new entry.", description = "Creates a new entry and returns the newly added entry.")
-    public Entry create(Entry entry) {
-       return entryService.createEntry(entry);
+    public EntryDto create(@Valid EntryDto dto) {
+       return toDto(entryService.createEntry(toEntity(dto)));
     }
 
     @PUT
@@ -47,23 +51,29 @@ public class EntryController {
     @Produces(MediaType.APPLICATION_JSON)
     @Consumes(MediaType.APPLICATION_JSON)
     @Operation(summary = "Updates a existing entry.", description = "Updates a existing entry and returns the newly updated entry.")
-    public Entry update(@PathParam("id") String id, Entry entry) {
-       return entryService.updateById(parseLong(id), entry);
+    public EntryDto update(@PathParam("id") Long id, @Valid EntryDto dto) {
+       return toDto(entryService.updateById(id, toEntity(dto)));
     }
 
     @DELETE
     @Path("/{id}")
     @Operation(summary = "Delete an entry", description = "Deletes a existing entry by its ID.")
-    public void delete(@PathParam("id") String id) {
-       entryService.deleteById(parseLong(id));
+    public void delete(@PathParam("id") Long id) {
+       entryService.deleteById(id);
     }
 
-    private long parseLong(String value) {
-        try {
-            return Long.parseLong(value);
-        } catch (NumberFormatException e) {
-            throw new BadRequestException("'" + value + "' is not a number");
-        }
+    public Entry toEntity(EntryDto dto) {
+        Entry entry = new Entry();
+        entry.setCheckIn(dto.getCheckIn());
+        entry.setCheckOut(dto.getCheckOut());
+        return entry;
     }
-
+    
+    public EntryDto toDto(Entry entry) {
+        EntryDto dto = new EntryDto();
+        dto.setId(entry.getId());
+        dto.setCheckIn(entry.getCheckIn());
+        dto.setCheckOut(entry.getCheckOut());
+        return dto;
+    }
 }
