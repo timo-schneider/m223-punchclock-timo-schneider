@@ -1,8 +1,8 @@
 package ch.zli.m223.dto;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.LocalTime;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 import org.eclipse.microprofile.openapi.annotations.media.Schema;
 
@@ -22,6 +22,10 @@ public class EntryDto {
 
   @NotNull(message = "Check out is requred")
   private LocalDateTime checkOut;
+
+  private Long categoryId;
+
+  private Set<Long> tagIds = new LinkedHashSet<>();
 
   @JsonIgnore
   @AssertTrue(message = "Check in must be before check out")
@@ -54,5 +58,21 @@ public class EntryDto {
 
   public void setCheckOut(LocalDateTime checkOut) {
     this.checkOut = checkOut;
+  }
+
+  public Long getCategoryId() {
+    return categoryId;
+  }
+
+  public void setCategoryId(Long categoryId) {
+    this.categoryId = categoryId;
+  }
+
+  public Set<Long> getTagIds() {
+    return tagIds;
+  }
+
+  public void setTagIds(Set<Long> tagIds) {
+    this.tagIds = tagIds;
   }
 }
