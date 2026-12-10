@@ -2,6 +2,7 @@ package ch.zli.m223.service;
 
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import jakarta.enterprise.context.ApplicationScoped;
@@ -26,6 +27,9 @@ public class EntryService {
 
     @Inject
     private TagRepository tagRepository;
+
+    @Inject
+    TimeSummaryService timeSummaryService;
 
     @Transactional
     public Entry createEntry(Entry entry) {
@@ -59,6 +63,11 @@ public class EntryService {
     @Transactional
     public void deleteById(Long id) {
         entryRepository.deleteById(id);
+    }
+
+    public Map<String, String> getTimeSummaries() {
+        List<Entry> entries = entryRepository.listAll();
+        return timeSummaryService.calculateSummaryPerDay(entries);
     }
 
     private Category resolveCategory(Category category) {
