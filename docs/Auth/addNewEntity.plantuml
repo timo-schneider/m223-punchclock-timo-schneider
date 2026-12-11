@@ -1,0 +1,27 @@
+@startuml
+
+actor Employee
+participant Frontend
+participant JWTFilter
+participant EntityController
+participant EntityService
+participant EntityRepository
+database Database
+
+Employee -> Frontend: Submit entity data
+Frontend -> JWTFilter: POST /entity + JWT
+JWTFilter -> EntityController: userId (if valid)
+
+
+EntityController -> EntityService: createEntity(entityData, authenticatedUserId)
+
+EntityService -> EntityRepository: save(entity)
+EntityRepository -> Database: INSERT INTO Entity
+Database --> EntityRepository: Saved entity
+EntityRepository --> EntityService: Entity
+
+EntityService --> EntityController: Created entity
+EntityController --> Frontend: HTTP 201 Created
+Frontend --> Employee: Entity created successfully
+
+@enduml

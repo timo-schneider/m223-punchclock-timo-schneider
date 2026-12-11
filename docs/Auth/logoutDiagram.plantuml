@@ -1,0 +1,13 @@
+@startuml
+
+
+actor Employee
+participant Frontend
+
+
+Employee -> Frontend: Click logout
+Frontend -> Frontend: Delete Token in storage
+
+Frontend --> Employee: Redirect to login
+
+@enduml

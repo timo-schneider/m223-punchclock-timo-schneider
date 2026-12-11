@@ -1,0 +1,29 @@
+
+@startuml
+actor Employee
+participant Frontend
+participant AuthController
+participant AuthService
+participant ApplicationUserRepository
+database Database
+
+Employee -> Frontend: Enter email and password
+Frontend -> AuthController: POST /login
+
+AuthController -> AuthService: authenticate(email, password)
+
+AuthService -> AuthService: hashPassword(password),
+
+AuthService -> ApplicationUserRepository: findByEmail(email)
+ApplicationUserRepository -> Database: SELECT user
+Database --> ApplicationUserRepository: User data
+ApplicationUserRepository --> AuthService: ApplicationUser
+
+AuthService -> AuthService: verifyPassword()
+AuthService -> AuthService: generateJWT()
+
+AuthService --> AuthController: JWT
+AuthController --> Frontend: HTTP 200 + JWT
+Frontend --> Employee: Login successful
+
+@enduml

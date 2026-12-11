@@ -29,6 +29,10 @@ public class Entry {
   @JoinTable(name = "entry_tag", joinColumns = @JoinColumn(name = "entry_id"), inverseJoinColumns = @JoinColumn(name = "tag_id"))
   private Set<Tag> tags = new LinkedHashSet<>();
 
+  @ManyToOne
+  @JoinColumn(name = "applicationUser_id")
+  private ApplicationUser applicationUser;
+
   public Long getId() {
     return id;
   }
@@ -67,5 +71,9 @@ public class Entry {
 
   public void setTags(Set<Tag> tags) {
     this.tags = tags;
+  }
+
+  public void setApplicationUser(ApplicationUser applicationUser) {
+    this.applicationUser = applicationUser;
   }
 }
