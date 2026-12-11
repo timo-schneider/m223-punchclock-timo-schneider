@@ -13,6 +13,7 @@ import jakarta.ws.rs.NotFoundException;
 import ch.zli.m223.model.Category;
 import ch.zli.m223.model.Entry;
 import ch.zli.m223.model.Tag;
+import ch.zli.m223.repository.ApplicationUserRepository;
 import ch.zli.m223.repository.CategoryRepository;
 import ch.zli.m223.repository.EntryRepository;
 import ch.zli.m223.repository.TagRepository;
@@ -31,10 +32,14 @@ public class EntryService {
     @Inject
     TimeSummaryService timeSummaryService;
 
+    @Inject
+    ApplicationUserRepository applicationUserRepository;
+
     @Transactional
-    public Entry createEntry(Entry entry) {
+    public Entry createEntry(Entry entry, Long userId) {
         entry.setCategory(resolveCategory(entry.getCategory()));
         entry.setTags(resolveTags(entry.getTags()));
+        entry.setApplicationUser(applicationUserRepository.findById(userId));
         entryRepository.persist(entry);
         return entry;
     }
